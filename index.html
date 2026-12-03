@@ -215,33 +215,61 @@ a {
     transform: translateX(-100%);
 }
 
-/* Fundo do cabeçalho */
+/* Fundo do cabeçalho: sinais biomédicos, sensores e sistemas embarcados */
 header .jumbotron {
     position: relative;
     isolation: isolate;
+    overflow: hidden;
+    height: auto;
+    min-height: 360px;
     background: #06121d;
 }
 
-/* Chip à direita com transição suave */
+/* No computador, a ilustração acompanha a apresentação à direita. */
 header .jumbotron::before {
     content: "";
     position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    aspect-ratio: 2 / 1;
+    inset: 0 0 0 auto;
+    width: min(100%, 82rem);
     z-index: -1;
     pointer-events: none;
-
-    background: url("./img/fundo_Jumbotron (1).png")
-                right center / auto 140% no-repeat;
-
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 20%);
-    mask-image: linear-gradient(to right, transparent, #000 20%);
+    background: url("./img/jumbotron-biomedica.png")
+                right center / auto 120% no-repeat;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 25%);
+    mask-image: linear-gradient(to right, transparent, #000 25%);
 }
-	
+
+/* No celular e no tablet, o texto fica sobre fundo escuro
+   e a ilustração ocupa sua própria área abaixo da formação. */
+@media (max-width: 991.98px) {
+    header .jumbotron {
+        min-height: 0;
+        padding: 2rem 1rem 0;
+    }
+
+    header .jumbotron::before {
+        content: none;
+    }
+
+    header .jumbotron .media-body {
+        min-width: 0;
+    }
+
+    header .jumbotron .info {
+        margin: 1.25rem 0 0;
+    }
+
+    header .jumbotron::after {
+        content: "";
+        display: block;
+        height: clamp(12rem, 55vw, 20rem);
+        margin: 1.5rem -1rem 0;
+        background: url("./img/jumbotron-biomedica.png")
+                    right center / auto 100% no-repeat;
+        pointer-events: none;
+    }
+}
+
 </style>
 
 
