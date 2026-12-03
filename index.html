@@ -216,6 +216,10 @@ a {
 }
 
 /* Fundo do cabeçalho: sinais biomédicos, sensores e sistemas embarcados */
+body > header {
+    height: auto;
+}
+
 header .jumbotron {
     position: relative;
     isolation: isolate;
@@ -230,18 +234,18 @@ header .jumbotron::before {
     content: "";
     position: absolute;
     inset: 0 0 0 auto;
-    width: min(100%, 82rem);
+    width: min(70%, 82rem);
     z-index: -1;
     pointer-events: none;
     background: url("./img/jumbotron-biomedica.png")
-                right center / auto 120% no-repeat;
+                right center / contain no-repeat;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 25%);
     mask-image: linear-gradient(to right, transparent, #000 25%);
 }
 
 /* No celular e no tablet, o texto fica sobre fundo escuro
    e a ilustração ocupa sua própria área abaixo da formação. */
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
     header .jumbotron {
         min-height: 0;
         padding: 2rem 1rem 0;
@@ -267,6 +271,17 @@ header .jumbotron::before {
         background: url("./img/jumbotron-biomedica.png")
                     right center / auto 100% no-repeat;
         pointer-events: none;
+    }
+}
+
+/* Mantém o afastamento da navegação nas telas intermediárias. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    header .jumbotron {
+        padding: 4rem 2rem 0;
+    }
+
+    header .jumbotron::after {
+        margin: 1.5rem -2rem 0;
     }
 }
 
