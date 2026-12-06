@@ -327,6 +327,42 @@ header .jumbotron::before {
     font-size: 13px;
   }
 </style>
+<style>
+  @media (max-width: 767px) {
+    header .jumbotron .media {
+      display: grid;
+      grid-template-columns: 80px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    header .jumbotron .media-body {
+      display: contents;
+    }
+
+    header .jumbotron .imagem2 {
+      width: 80px;
+      height: auto;
+      margin: 0 !important;
+    }
+
+    header .jumbotron .display-4 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    header .jumbotron .media-body > p {
+      grid-column: 1 / -1;
+      margin: 0 !important;
+      font-size: 18px !important;
+    }
+
+    header .jumbotron .lead {
+      font-size: 16px !important;
+    }
+  }
+</style>
 </head>
 <body>
 
